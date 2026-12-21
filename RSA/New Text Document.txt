@@ -1,0 +1,398 @@
+ فهرست مطالب
+1. چکیده	3
+2. ساختار شبکه تحت مراقبت	5
+3. وضعیت شبکه از نظر حملات سایبری	6
+3.1. هشدارهای MDR	6
+3.2. جزئیات هشدارهای MDR صادر شده	7
+3.2.1. هشدار 1138586- HackTool.Win32.Ngrok.abc	7
+3.2.2. هشدار 1144498 - Trojan.Win64.KryptikCRC.AIGenH	7
+3.3. سایر هشدارهای پردازش شده در سامانه EDR  پادویش	9
+3.4. وضعیت هشدارهای EDR از نظر تاکتیک مدل MITRE	9
+3.5. درجه حساسیت هشدارهای EDR	11
+3.6. انواع هشدارهای EDR	12
+3.7. دستگاه‌های با بیشترین هشدار بحرانی	14
+3.8. نتایج حاصل از بررسی هشدارهای بحرانی EDR	15
+4. سیستم‌های تحت مراقبت	16
+5. وضعیت شبکه از نظر آلودگی بدافزاری	17
+5.1. بدافزارهای کشف شده	17
+5.2. مشخصات بدافزارهای پرتکرار	18
+5.3. حملات شبکه (شاخص ریسک)	21
+6. سیستم عامل‌های مورد استفاده	22
+
+ 1. چکیده
+مرکز کشف و مقابله با حملات سایبری Padvish MDR به صورت ۷×۲۴ وظیفه پایش و مراقبت از شبکه‌ها و پاسخ به حملات سایبری را برعهده دارد. این مرکز با داشتن تجربه جلوگیری از حملات سایبری توسط گروه‌های تهدید فعال در ایران منجمله گروه‌های تحت حمایت دولت‌های خارجی و با تکیه بر آخرین فناوری‌ها و نشانه‌های کشف نفوذ عمل می‌کند.
+گزارش حاضر وضعیت شبکه تحت مراقبت مرکز شرکت هلدینگ توسعه ساختمان باران خاورمیانه را در بازه سه ماهه منتهی به آبان 1405 نمایش می¬دهد. 
+هشدار!
+محدوده این گزارش سیستم‌های تحت پوشش آنتی‌ویروس پادویش می‌باشد. لذا تمامی درصدها و اعداد اعلامی ناظر به این محدودیت بوده و احیانا شامل سیستم‌های فاقد پادویش (در صورت وجود) نمی‌باشد. 
+اطمینان از عدم وجود سیستم فاقد پادویش برعهده کارفرما بوده و مرکز MDR ابزاری برای اطلاع یا جلوگیری از این چنین مخاطره‌ای در اختیار نداشته و نمی‌تواند مسئولیتی در قبال آن داشته باشد.
+از مهم¬ترین نکات این گزارش می¬توان به موارد زیر اشاره کرد:
+•	در بازه زمانی متناظر با این گزارش مجموعا 3205779 هشدار در سامانه EDR شرکت هلدینگ توسعه ساختمان باران خاورمیانه ثبت شده است که با پایش ۷×۲۴ مرکز Padvish MDR از این تعداد یک هشدار امنیتی MDR با درجه نارنجی (غیرفوری) و یک هشدار امنیتی MDR با درجه قرمز (تماس فوری) صادر شده است.
+o	مشروح این موارد در بخش «هشدارهای MDR» آمده است.
+•	از مجموع 269 سیستم مجهز به آنتی ویروس پادویش 29 سرور و 240 کلاینت (100 درصد سیستم‌ها ) دارای لایسنس MDR می‌باشند.
+o	نسبت به گزارش قبلی (مرداد 1405) میزان استفاده از لایسنس MDR تعداد یک سرور کاهش و 9 کلاینت افزایش  یافته است.
+o	جهت پایش و مراقبت دقیق‌تر در برابر حملات سایبری، از لایسنس MDR استفاده می‌شود.
+•	در بازه زمانی متناظر با این گزارش تعداد 528 بدافزار توسط آنتی ویروس پادویش شناسایی و جلوگیری به عمل آمده است.
+o	از نظر نوع بیشترین بدافزارهای شبکه با 51 درصد مربوط به Trojan.Win32.extractor.Ss می‌باشد.
+o	به تهدیداتی اطلاق می‌شود که حاوی اسکریپت‌های PowerShell با قابلیت بارگذاری کد از عکس را داشته باشند. فرمت مذکور روشی برای جاسازی کد در قالب تصویر است.
+•	در بازه زمانی متناظر با این گزارش، 96 حمله شبکه‌ای از 6 آدرس آی‌پی یکتا ثبت شده است.
+o	نسبت به گزارش قبلی مجموع آی‌پی‌های آلوده در کل شبکه، 4 مورد افزایش داشته است.
+o	توصیه می‌شود: آخرین نسخه پادویش سازمانی بر روی تمامی سیستم‌ها نصب گردد. به این ترتیب بخش جلوگیری از نفوذ (IPS) آنتی‌ویروس پادویش آسیب‌پذیری‌های شبکه‌ای را شناسایی و از ورود آنها به سیستم قربانی جلوگیری می‌کند.
+o	توصیه می‌شود: آدرس سیستم‌های حمله کننده را بررسی نموده و علت آلودگی/حمله مشخص و برطرف گردد. در اغلب موارد این سیستم‌ها فاقد آنتی‌ویروس به‌روز و مناسب هستند و با نصب آنتی‌ویروس مساله برطرف می‌شود.
+o	توصیه می‌شود: بسته بودن پورت‌های غیر ضروری و حساس، بخصوص پورت‌های فولدرهای اشتراکی در کل شبکه (به جز موارد مورد نیاز مانند سرورهای دارای سرویس، یا کلاینت‌هایی که پرینتر اشتراکی دارند)
+•	با توجه به لزوم به‌روز بودن سیستم‌عامل‌ها و نرم‌افزارهای مورد استفاده در سازمان جهت مصون ماندن در برابر حملات سایبری، توصیه می‌شود: سیستم‌عامل‌های منسوخ جایگزین و به‌روز گردند. آمار بالای تعداد این سیستم‌ها برای شبکه مخاطره‌آمیز می‌باشد.
+o	بسیاری از سیستم‌های مورد استفاده در شبکه از سیستم‌عامل‌های منسوخ (مانند ویندوز 7، ویندوز 8، ویندوز 10 غیر LTSC، ویندوز سرور 2008 و ویندوز سرور 2012) استفاده می‌کنند که دیگر توسط سازنده سیستم‌عامل پشتیبانی نشده و آپدیت‌های امنیتی دریافت نمی‌کنند.
+o	نسبت به گزارش قبلی میزان استفاده از سیستم‌عامل منسوخ، تعداد 10 کلاینت افزایش داشته است.
+o	به روزرسانی سیستم‌عامل، نقش پر رنگی در مصونیت آنها در برابر حملات شبکه¬ای ایفا می‌کند. 
+o	مشروح این موارد در بخش «سیستم‌عامل‌های مورد استفاده» آمده است.
+•	در این گزارش، رنگ‌ها به عنوان شاخص‌های وضعیت به کار رفته‌اند؛ به‌گونه‌ای که رنگ قرمز نشان‌دهنده‌ی وضعیت هشداردهنده بوده و رنگ سبز بیانگر بهبود و روند مثبت در داده‌ها است.
+2. ساختار شبکه تحت مراقبت
+از نظر مکانیزم‌های محافظتی پادویش، شبکه شرکت هلدینگ توسعه ساختمان باران خاورمیانه تحت مدیریت یکپارچه کنسول واحد مرکزی مدیریت می‌شود.
+
+ 3. وضعیت شبکه از نظر حملات سایبری
+3.1. هشدارهای MDR
+در بازه زمانی متناظر با این گزارش در شبکه شرکت هلدینگ توسعه ساختمان باران خاورمیانه، یک هشدار با درجه نارنجی (غیر فوری) و یک هشدار با درجه قرمز (تماس فوری) صادرشده است. نمودار زیر هشدارهای با سطح نارنجی به بالا را نشان می‌دهد.
+ 
+لازم به ذکر است که هشدارها در مرکز پادویش MDR به چهار سطح تقسیم می‌شوند:
+1.	هشدارهای زرد (غیرقطعی): این هشدارها توسط سیستم‌های خودکار تولید شده و با توجه به وجود قطعی نبودن هیچگاه به صورت خام اعلام نمی‌شوند، بلکه ابتدا توسط تیم پایش بررسی شده و تعیین سطح می‌گردند.
+2.	هشدارهای نارنجی (غیرفوری): هشدارهایی مانند آلودگی بدافزاری که می‌تواند نشان دهنده ریسک نفوذ باشد، یا علائم نفوذهای بسیار قدیمی غیرفوری محسوب می‌شوند. بررسی این هشدارها فوریت نداشته و در ساعات کاری پیگیری می‌شوند و با  توجه به اهمیت کمتر آنها، تنها در صورت تمایل مدیر شبکه بررسی خواهند شد.
+3.	هشدارهای قرمز (تماس فوری): هشدارهای قرمز نشان‌دهنده احتمال بالای نفوذ یا حمله سایبری هستند. با این همه احتمال اینکه این هشدارها مربوط به رفتارهای مدیر شبکه مانند عیب‌یابی سیستم‌ها و یا ارتباطات شبکه باشند نیز وجود دارد. لذا این هشدارها با فوریت (در هر ساعتی از شبانه‌روز) پیگیری شده و در صورتی که مدیر شبکه از آنها بی‌اطلاع باشد مورد بررسی قرار خواهند گرفت.
+4.	هشدارهای سیاه (اقدام فوری): این هشدارها بالاترین سطح اولویت را داشته و نشانه‌های محکم نفوذ به شمار می‌روند. لذا در بالاترین سطح فوریت و در هر ساعتی از شبانه‌روز پیگیری می‌شوند تا از اقدامات نفوذگر در شبکه جلوگیری شود.
+3.2. جزئیات هشدارهای MDR صادر شده
+در جدول زیر خلاصه هشدارهای صادر شده در هلدینگ توسعه ساختمان باران خاورمیانه را مشاهده می‌کنید:
+جزئیات
+نتیجه بررسی	سطح اولویت	تاریخ هشدار
+HackTool.Win32.Ngrok.abc
+Client IP: 172.18.1.64
+Incident ID: 1138586	فایل مورد استفاده سازمان	هشدار قرمز	1405-06-26
+Trojan.Win64.KryptikCRC.AIGenH
+Client IP: 172.44.5.44
+Incident ID: 1144498	فایل مورد استفاده سازمان	هشدار نارنجی	1405-07-17
+3.2.1. هشدار 1138586- HackTool.Win32.Ngrok.abc
+مشاهده ابزار HackTool (این ابزارها می‌توانند توسط نفوذگر برای دریافت برخی اطلاعات از شبکه سازمان قربانی استفاده شوند.) بر روی سیستم REALSTATE دارای آدرس آی‌پی 172.18.1.64 منجر به صدور هشدار قرمز (تماس فوری) در تاریخ 1405-06-26 هشدار صادر گردید.
+رابط سازمان (آقاي بليلا) اعلام داشتند فایل ngrok.exe در مسیر:
+D:\proplyzer\.freebuff\worktrees\c005f7af-a38a-4871-980e-e45f10e90dd2\node_modules\.pnpm\@expo+ngrok-bin-win32-x64@2.3.41\node_modules\@expo\ngrok-bin-win32-x64
+مورد تایید بوده و توسط پیمانکار سازمان استفاده می‌شود. لازم به ذکر است که در تاریخ 24-05-1405 ابزار ngrok.exe بر اساس مسیر فایل (By Path) و با قبول مسئولیت رابط سازمان استثناء شده است.
+هشدار صادر شده به دلیل ایجاد فایل توسط پیمانکار در مسیر مذکور رخ داده است که توصیه گردید در صورت نیاز به استفاده، ابزار مذکور صرفا در مسیرهای استثنا شده:
+D:\.pnpm-store\v3\files\2d
+D:\proplyzer\node_modules\.pnpm
+اجرا شود که منجر به صدور هشدارهای امنیتی نگردد.
+3.2.2. هشدار 1144498 - Trojan.Win64.KryptikCRC.AIGenH 
+پیرو مشاهده لاگ مشکوک در سامانه MDR پادویش در سیستم  B16001 دارای آدرس آی‌پی ۱۷۲.۴۴.5.44 در تاریخ ۱7-۰7-۱۴۰۵ هشدار نارنجی (غیرفوری) صادر گردید.
+رابط سازمان (آقای بلیلا) اعلام داشتند سیستم مذکور متعلق به خودشان بوده و فایل raw_aesni.pyd در مسیر:
+E:\Vs Project\IT Asset Project\venv\Lib\site-packages\Crypto\Cipher
+برای استفاده خودشان بوده و نیاز به بررسی و پیگیری بیشتر نمی‌باشد.
+3.3. سایر هشدارهای پردازش شده در سامانه EDR  پادویش
+سامانه Padvish EDR  که در شبکه شرکت هلدینگ توسعه ساختمان باران خاورمیانه مستقر می‌باشد وظیفه پایش و تشخیص علائم حملات سایبری را برعهده دارد. این سامانه ذیل اشتراک مرکز کشف و مقابله با نفوذ پادویش قرار داشته و توسط این مرکز مانیتور می‌شود.
+در زیر هشدارهای این سامانه را که بررسی شده است مشاهده می‌نمایید، با این توضیح که تمامی این هشدارها از سطح زرد (غیر قطعی) محسوب می‌شده‌اند و هشدارهای با سطوح بالاتر در بخش‌های قبلی گزارش شدند.
+3.4. وضعیت هشدارهای EDR از نظر تاکتیک مدل MITRE
+ماتریس MITRE ATT&CK یک الگوی استاندارد بین‌المللی است که برای مدل‌سازی رفتار نفوذگران در شبکه‌ها به کار می‌رود. این مدل، عملکرد یک نفوذگر در شبکه را به ۱۴ تاکتیک تقسیم‌بندی می‌کند که یک ترتیب نسبی زمانی و مفهومی داشته و می‌تواند نشان دهد نفوذگر در کدام مرحله از عملیات خود بوده است.
+در نمودار زیر تاکتیک هشدارهای اعلام شده توسط Padvish EDR را مشاهده می‌کنید:
+ 
+ تاکتیک‌های نفوذگران در شبکه از نظر مدل MITRE شامل مراحل زیر می‌شود:
+1.	Reconnaissance (شناخت): نفوذگر در حال شناخت شبکه و ابعاد آن می‌باشد.
+2.	Resource Development (آماده‌سازی ابزار): نفوذگر ابزارهای خود جهت نفوذ را تولید یا آماده می‌کند.
+3.	Initial Access (دسترسی اولیه): اولین تماس با شبکه هدف انجام می‌گیرد.
+4.	Execution (اجرا): پس از دسترسی اولیه، نفوذگر باید به توانایی اجرای کد در شبکه هدف برسد.
+5.	Persistence (بقا یا پایداری): نفوذگر جای خود را در شبکه محکم کرده و روشی برای دسترسی همیشگی به شبکه هدف ایجاد می‌کند. (مانند نصب درب‌پشتی و ...)
+6.	Privilege Escalation (ارتقا دسترسی): نفوذگر ممکن است در تاکتیک‌های قبلی دسترسی کاربر ادمین نداشته باشد، لذا در اینجا سطح دسترسی خود را ارتقا می‌دهد.
+7.	Defense Evasion (پنهانکاری): تاکتیک‌های نفوذگر برای پنهان شدن از ابزارهای امنیتی و دفاعی شبکه.
+8.	Credential Access (سرقت اعتبارها): نفوذگر دسترسی به اکانت‌های کاربری مختلف را کسب می‌کند.
+9.	Discovery (اکتشاف): نفوذگر در داخل شبکه جستجو کرده و اهداف خود را شناسایی می‌کند.
+10.	Lateral Movement (تحرک ثانویه): نفوذگر سیستم‌های جدیدی را طبق اهداف خود در شبکه آلوده می‌کند.
+11.	Collection (جمع‌آوری داده): نفوذگر داده‌های مورد علاقه خود را جمع‌آوری می‌کند.
+12.	Command and Control (فرماندهی و کنترل): روش‌های نفوذگر جهت کنترل کردن ابزارهای خود در این دسته قرار می‌گیرد. 
+13.	Exfiltration (استخراج داده): نفوذگر اطلاعات جمع‌آوری شده را به خارج شبکه منتقل می‌کند (افشای داده).
+14.	Impact (تخریب): نفوذگر آسیب خود را به شبکه وارد می‌کند که می‌تواند مواردی از قبیل حذف داده‌ها، از کار انداختن سیستم‌ها، دیفیس سایت و ... باشد.
+ 3.5. درجه حساسیت هشدارهای EDR
+در سامانه Padvish EDR هشدارها به سه درجه حساسیت Warning، High و Critical تقسیم می‌شوند. در شبکه تحت پوشش EDR در شرکت هلدینگ توسعه ساختمان باران خاورمیانه، مجموعا 3205779 هشدار صادر شده بوده است که کمتر از یک درصد آنها (6 مورد) از درجه بحرانی بوده‌اند. 
+ 
+
+
+
+
+
+
+
+
+
+3.6. انواع هشدارهای EDR
+هشدارهای صادر شده در Padvish EDR شامل 376 نوع مختلف بوده است که توزیع 10 هشدار شایع آنها را در شکل زیر مشاهده می‌کنید:
+
+ 
+انواع هشدارها به شرح زیر هستند:
+1.	File Deletion using Cmd.exe: حذف فایل‌ با استفاده از Cmd.exe.
+2.	Uncommon Outgoing Connection by Python: ایجاد ارتباط خروجی غیرمعمول توسط پایتون.
+3.	Computer Information Recon using WMI: جمع‌آوری اطلاعات سیستم با استفاده از WMI.
+4.	Load of VBE DLL by Suspicious Process: بارگذاری فایل DLL مربوط به VBScript توسط یک پردازه مشکوک که می‌تواند نشانه اجرای اسکریپت‌های مخرب باشد.
+5.	Uncommon Child of Electron Application: شناسایی اجرای یک پردازه فرزند غیرمعمول توسط برنامه‌های مبتنی بر Electron.
+6.	Load of Scripting DLL by Wmic.exe: بارگذاری یک DLL اسکریپتی توسط Wmic.exe که می‌تواند برای اجرای کدهای مخرب استفاده شود.
+7.	Process Recon using Wmic.exe: استفاده از Wmic.exe برای شناسایی و بررسی پردازه‌های در حال اجرا در سیستم.
+8.	Outgoing Connection from Suspicious Location: شناسایی ارتباط خروجی سیستم با یک مقصد غیرمعمول یا مشکوک که می‌تواند نشان‌دهنده ارتباط با سرورهای مهاجم باشد.
+9.	Process Creation from Suspicious Directory: شناسایی اجرای یک پردازه از مسیر مشکوک در سیستم که می‌تواند نشان‌دهنده اجرای فایل غیرمجاز یا فعالیت مخرب احتمالی باشد.
+10.	Dynamic .NET Compilation using Csc.exe: کامپایل و اجرای داینامیک کدهای #C در زمان اجرا با استفاده از ابزار Csc.exe.
+3.7. دستگاه‌های با بیشترین هشدار بحرانی
+بیشترین تعداد هشدار بحرانی در گروه  Real Stateمشاهده شده است. توزیع گروه‌های دارای هشدار بحرانی را در نمودار زیر مشاهده می‌کنید.
+ 
+سیستم RealState با داشتن 5  هشدار بحرانی، بیشترین تعداد هشدار از این درجه را داشته است. نمودار زیر سیستم‌ها با بیشترین تعداد هشدار بحرانی را نشان می‌دهد.
+ 
+
+ 3.8. نتایج حاصل از بررسی هشدارهای بحرانی EDR
+جزئیات مربوط به موارد شناسایی شده در جدول زیر آورده شده است.
+نام سیستم	آدرس آی‌پی	نام بدافزار شناسایی شده	مسیر بدافزار شناسایی شده	نتیجه
+				
+
+
+
+ 4. سیستم‌های تحت مراقبت 
+تعداد سیستم‌های مجهز به پادویش در شبکه شرکت هلدینگ توسعه ساختمان باران خاورمیانه 269 می‌باشد که به 2 بخش سیستم‌های دارای لایسنس MDR Optimum و MDR Base تقسیم شده‌اند. بر روی سیستم‌های حساس و مهم جهت پایش و مراقبت دقیق‌تر در برابر حملات سایبری، از لایسنس MDR استفاده می‌شود.
+در شبکه شرکت هلدینگ توسعه ساختمان باران خاورمیانه مجموعا 229 لایسنس MDR Optimum و 40 لایسنس MDR Base بر روی سیستم‌های مهم شامل 29 سرور و 240 کلاینت راه‌اندازی شده است. بدین ترتیب در مجموع 100 درصد سیستم‌ها  مجهز به MDR می‌‎باشند.
+ 5. وضعیت شبکه از نظر آلودگی بدافزاری
+5.1. بدافزارهای کشف شده
+در بازه زمانی متناظر با این گزارش در مجموع 528 بدافزار توسط آنتی ویروس پادویش شناسایی و جلوگیری به عمل آمده است. بدین ترتیب به طور متوسط 0.65 بدافزار در ماه در هر کلاینت در شبکه تشخیص داده شده است.
+واحد	شایع‌ترین بدافزار در واحد	مجموع فایل¬های شناسایی شده در میان کاربران	سیستم¬های آلوده به بدافزار	مجموع سیستم‌های سازمان	درصد سیستم‌های آلوده نسبت به مجموع سیستم‌ها
+ستاد مرکزی	Trojan.Win32.extractor.Ss	528	-247	54	-27	269	20%
+مجموع فایل¬های آلوده به بدافزارهای کامپیوتری و سیستم¬های آلوده در جدول زیر ارائه شده است. در 20 درصد از سیستم¬ها حداقل یک فایل آلوده به بدافزار شناسایی شده است.
+
+از نظر نوع بیشترین بدافزارهای شبکه با 51 درصد مربوط به Trojan.Win32.extractor.Ss و بیشترین فایل آلوده به تعداد 268 (51 درصد از کل) مربوط به سیستم B10545 می‌باشد. سیستم VH04 با 14 درصد و دو سیستم B30482 و MS-ARFAEI با 2 درصد در رتبه‌های بعدی از نظر آلودگی بدافزاری قرار دارند.
+نمودار زیر بدافزارهای شایع سازمان را نشان می‌دهد.
+ 
+
+5.2. مشخصات بدافزارهای پرتکرار
+Trojan.Win32.extractor.Ss
+Trojan چیست؟
+تروجان‌ها نوعی بدافزار محسوب می‌شوند که خود را در قالب نرم‌افزاری سالم و قانونی جلوه می‌دهند و بسیار شبیه به نرم‌افزارهای مفید و کاربردی رفتار می‌کنند. در حالی که پس از اجرا، خرابی‌های زیادی را برای سیستم ایجاد می‌کنند.
+نرم‌افزارهای دانلود شده از اینترنت، جاسازی شدن در متن  HTML، ضمیمه شدن به ایمیل و غیره از جمله راه‌های ورود تروجان‌ها هستند. تروجان‌ها برخلاف ویروس‌ها و کرم‌های کامپیوتری قادر به تکثیر خود نیستند.
+بدافزار extractor چیست؟
+به تهدیداتی اطلاق می‌شود که حاوی اسکریپت‌های PowerShell با قابلیت بارگذاری کد از عکس را داشته باشند. فرمت مذکور روشی برای جاسازی کد در قالب تصویر است. بدین ترتیب که تصویر به داده‌های متنی رمزگذاری‌شده (Base64) تبدیل می‌شود و بدون نیاز به فایل جداگانه قابل استفاده است. این روش در بدافزارها برای پنهان‌سازی  Payload، کاهش ردپا و استگانوگرافی استفاده می‌شود.
+‏‪‫روش مقابله و پاکسازی سیستم‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬
+آنتی‌ویروس پادویش این نوع تهدیدات را شناسایی و آلودگی‌های مرتبط با آن را از سیستم حذف می‌کند.
+HEUR:Malware.bat.Gen
+بدافزار Heur چیست؟
+این دسته از فایل‌ها با استفاده از الگوریتم‌های مختلف یادگیری ماشین (Machine Learning)، شاخه‌ای از هوش مصنوعی، شناسایی می‌شوند. استفاده از دانش هوش مصنوعی در شناسایی بدافزارها، منجر به افزایش چند برابری قدرت تشخیص آنتی‌ویروس شده است. برتری اصلی این روش بر روش‌های متداول (Signature Based)، عدم نیاز به وجود امضای بدافزار در پایگاه داده آنتی ویروس است. به این معنا که آنتی ویروس در مقابله با بدافزارهای جدید، با توجه به الگوهای هوش مصنوعی، فایل‌های آلوده را شناسایی و با نام امضای Heur نمایش می‌دهد. در نتیجه، فایل‌های بدافزاری کاملا جدید و ناشناخته که هنوز توسط آنتی ویروس‌ها شناسایی و نام‌گذاری نشده‌اند، با این روش در سیستم کاربران شناسایی و مسدود می‌شوند. در این روش، توانایی آنتی ویروس برای شناسایی بدافزارها محدود به گروه خاصی از خانواده‌های بدافزاری نمی‌شود و فایل شناسایی شده می‌تواند از نوع تروجان، ماینر، تبلیغ افزار و یا هر خانواده بدافزاری دیگری باشد.
+ شرح عملکرد
+این دسته از بدافزارها، توسط روش‌های هوش مصنوعی اختصاصی پادویش و الگوریتم‌های مبتنی بر یادگیری ماشین، با عنوان Heur:Malware شناسایی می‌شوند و می‌توانند شامل هر نوع بدافزار از نوع تروجان، ماینر، تبلیغ‌افزار و غیره باشند.
+روش مقابله و پاکسازی سیستم
+آنتی‌ویروس پادویش این بدافزار را شناسایی و از سیستم حذف می‌کند. جهت پیشگیری از ورود این دست بدافزارها به سیستم پیشنهاد می‌شود از کلیک بر روی لینک‌های مشکوک خودداری نموده و فایل‌های ضمیمه ایمیل‌ها را قبل از اجرا، حتما پویش کنید. همچنین در صورت امکان همیشه سیستم‌عامل و آنتی‌ویروس خود را به‌روز نگه دارید.
+KeyGen.Win32.AutoCAD.a
+Keygen چیست؟
+Keygenها برنامه‌هایی هستند که به صورت خودکار کد یا سریال فعالسازی برای لایسنس نرم‌افزارهای تجاری تولید می‌کنند. این عمل معمولا برای دور زدن سیستم لایسنس و فعالسازی برنامه بدون خرید قانونی انجام می‌شود.
+RiskTool.Win64.WinDivert.a
+ RiskTool چیست؟
+‫‏‫ به طور کلی، به برنامه‌های کاملاً قانونی اطلاق می‌شود که ذاتاً بدافزار نیستند و برای اهداف خرابکارانه طراحی نشده‌اند، اما به دلیل داشتن قابلیت‌های بسیار قدرتمند و دسترسی‌های حساس سیستمی، پتانسیل بالایی برای ایجاد خطر و سوءاستفاده دارند. این ابزارها غالباً کاربردهای مفیدی دارند و به طور معمول توسط مدیران شبکه یا کاربران حرفه‌ای برای اموری نظیر نظارت بر ترافیک شبکه، تست نفوذ، مدیریت از راه دور، عیب‌یابی و یا اعمال تنظیمات پیشرفته (در رایانه‌ها، سرورها و گوشی‌های هوشمند) استفاده می‌شوند.‬‬‬‬‬‬‬‬
+با این حال، چنانچه این برنامه‌ها بدون اطلاع کاربر یا مدیر شبکه نصب و اجرا شوند و یا به دست مجرمان سایبری بیفتند، می‌توانند به عنوان سلاحی پنهان برای مقاصد مخربی چون دور زدن مکانیزم‌های امنیتی، جاسوسی و سرقت اطلاعات، استفاده نامطلوب و آزاردهنده از منابع سیستم و در نهایت به خطر انداختن امنیت کل دستگاه یا شبکه مورد سوءاستفاده قرار گیرند.
+روش مقابله و پاکسازی سیستم
+برای اطمینان خاطر از عدم آلودگی، آنتی‌ویروس پادویش را نصب و فایل پایگاه داده آن را به‌روز نگه دارید و اسکن آنتی‌ویروس را انجام دهید.
+ Crack.Win32.Autodesk.a
+ Crackچیست؟
+این فایل به عنوان "کرک" به کار می‌رود که پس از اجرای آن نرم افزار بدون مجوز معتبر یا کلید واقعی محصول اجرا خواهد شد.
+ 5.3. حملات شبکه (شاخص ریسک)
+با توجه به اینکه بخش جلوگیری از نفوذ (IPS) آنتی‌ویروس پادویش آسیب‌پذیری‌های شبکه‌ای را شناسایی و از ورود آنها به سیستم قربانی جلوگیری می‌کند، در بازه زمانی متناظر با این گزارش به طور متوسط ماهانه 32 حمله شبکه‌ای در شبکه تشخیص داده می‌شود. تعداد آی‌پی یکتای مهاجم در هر یک از شبکه‌ها مهم‌ترین شاخص ریسک آن شبکه می‌باشد. به این ترتیب جدول زیر نشان دهنده تعداد آی‌پی یکتای مهاجم (سیستم آلوده) می‌باشد:
+واحد	تعداد آی‌پی یکتا مهاجم	تعداد حملات	شایع‌ترین حمله
+ستاد مرکزی	6	+4	96		+94	Exploit.PHP.OAST.MR
+
+از نظر نوع، 96 درصد حملات شبکه مربوط به Exploit.PHP.OAST.MR می‌باشد. حملات Malware Infection By RDP Session و Tamper Attempt From Share Folder با 2 درصد رتبه‌های بعدی قرار دارند.
+جدول زیر لیست آی‌پی‌های مهاجم شبکه را نشان می‌دهد.
+آدرس آی‌پی 	تعداد حمله	اولین حمله	آخرین حمله	نام سیستم ثبت کننده
+172.44.5.126	34	1405-08-23	1405-08-23	DC01
+	34	1405-08-23	1405-08-23	DC02
+172.44.5.54	14	1405-08-24	1405-08-25	DC01
+	10	1405-08-24	1405-08-25	DC02
+172.18.205.252	1	1405-07-17	1405-07-17	B16001
+172.37.9.1	1	1405-06-29	1405-06-29	B12000
+172.44.1.93	1	1405-07-13	1405-07-13	vh04
+172.44.5.23	1	1405-06-26	1405-06-26	RealState
+
+
+6. سیستم عامل‌های مورد استفاده
+تمامی سیستم‌های مجهز به پادویش در شبکه شرکت هلدینگ توسعه ساختمان باران خاورمیانه از سیستم عامل ویندوز استفاده می‌کنند که از این میان 67 درصد مربوط به نسخه‌های قدیمی و منسوخ ویندوز می‌باشد که دیگر توسط تولیدکننده پشتیبانی نمی‌شوند.
+به‌طور رسمی، Microsoft اعلام کرده است که پشتیبانی کامل (Mainstream Support) ویندوز 10 در تاریخ ۱۴ اکتبر ۲۰۲۵ خاتمه می‌یابد.
+در نمودارهای زیر توزیع سیستم‌عامل‌های شبکه را برحسب نسخه آنها مشاهده می‌کنید:
+   
+  
+وضعیت سیستم‌عامل‌ها در بخش‌های مختلف شبکه به شرح زیر می‌باشد:
+واحد	تعداد کلاینت	تعداد کلاینت منسوخ	تعداد سرور	تعداد سرور منسوخ	تعداد کل منسوخ	درصد منسوخ از کل
+ستاد مرکزی	240	170	+10	29	10	-	180	+10	%67
+جدول زیر لیست سیستم‎های دارای سیستم‌عامل منسوخ را نشان می‌دهد.
+نام سیستم 	آی‌پی	سیستم عامل 
+VH11-RTSB	172.18.18.8	Windows Server 2008 R2 for x64-based Systems Service Pack 1
+VH13-PWKARA	172.18.18.13	Windows Server 2008 R2 for x64-based Systems Service Pack 1
+VH17-CCTV3	172.18.18.17	Windows Server 2008 R2 for x64-based Systems Service Pack 1
+VH19-Control	172.18.18.19	Windows Server 2008 R2 for x64-based Systems Service Pack 1
+VH22-PAYA	172.18.1.22	Windows Server 2008 R2 for x64-based Systems Service Pack 1
+VH34	172.18.1.12	Windows Server 2008 R2 for x64-based Systems Service Pack 1
+18-Veem	172.18.18.18	Windows Server 2012 R2 for x64-based Systems
+VH23-FileServer	172.18.18.23	Windows Server 2012 R2 for x64-based Systems
+pwkara	172.18.1.55	Windows Server 2012 R2 for x64-based Systems
+vh04	172.18.1.4	Windows Server 2012 R2 for x64-based Systems
+AFTAB-EBRAHIMI	172.44.1.66	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B-Render	172.44.1.28	Windows 10 Version 1909 for x64-based Systems (Enterprise)
+B0068	172.38.1.104	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B0069	172.31.1.95	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B0070	172.44.1.129	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B01098	172.38.1.80	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1-Mali	172.41.1.128	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10066	172.44.5.56	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10066	172.38.9.2	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B10268	172.44.1.55	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B10285	172.44.5.46	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10322	172.18.14.26	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10365	172.54.3.100	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10370	172.43.8.56	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10373	172.43.8.64	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10378	172.43.8.57	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10424	172.35.1.51	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10439	172.44.1.158	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10522	172.37.1.14	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10523	172.37.1.34	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10526	172.37.1.48	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B10530	172.44.1.35	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10545	172.44.5.14	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10571	172.44.1.13	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10589	172.32.1.198	 Version 2009 for x64-based Systems
+B1077	172.49.1.31	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1083	172.49.1.11	Windows 10 Version 21H1 for x64-based Systems (Professional)
+B10846	172.37.1.76	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10892	172.18.11.71	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B10906	172.37.1.33	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10921	172.38.1.91	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10991	172.44.5.43	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B11002	172.37.1.32	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B11008	172.37.1.23	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1105	172.44.5.49	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1106	172.38.1.71	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1108	172.43.8.84	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1141	172.38.1.108	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12072	172.34.1.11	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12183	172.41.1.32	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12246	172.38.1.86	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12247	172.38.1.81	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12272	172.38.1.89	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12335	172.31.1.100	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12585	172.37.8.161	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12770	172.44.1.172	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B12886	172.44.1.166	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B12926	172.18.11.24	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12962	172.49.1.29	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12977	172.38.1.77	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B12978	172.38.1.126	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B1329	172.38.1.76	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B13360	172.44.1.49	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B13405	172.44.1.62	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B13409	172.18.11.93	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B13439	172.32.1.198	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B13492	172.18.11.62	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B1377	172.38.1.74	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1396	172.44.1.27	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B1397	172.38.1.83	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B14040	172.18.14.9	Windows 10 Version 21H2 for x64-based Systems (Enterprise)
+B14268	172.38.1.129	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B14526	172.38.1.54	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B14535	172.38.1.97	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B14986	172.18.11.53	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B15002	172.18.11.20	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15005	172.18.11.26	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15014	172.18.11.41	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B15074	172.44.1.12	Windows 10 Version 20H2 for x64-based Systems (Enterprise)
+B15520	172.44.1.104	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15537	172.44.1.30	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B15576	172.37.1.15	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15579	172.44.1.83	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B15609	172.44.1.38	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15647	172.18.45.191	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15674	172.44.1.191	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15731	172.44.5.124	 Version 2009 for x64-based Systems
+B15737	172.18.11.47	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15778	172.38.1.133	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B15779	172.44.1.174	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B15786	172.18.11.79	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15787	172.38.1.125	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15788	172.44.1.107	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B15801	172.43.1.14	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B15803	172.18.11.11	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B15805	172.18.14.14	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B15807	172.18.14.27	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+B15809	172.36.1.11	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B16586	172.37.8.190	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B16592	172.32.1.189	 Version 2009 for x64-based Systems
+B16631	172.35.1.54	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B16639	172.38.1.130	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B16654	172.44.5.31	Windows 10 Version 2004 for x64-based Systems (Enterprise)
+B16658	172.38.1.124	 Version 2009 for x64-based Systems
+B16666	172.37.1.50	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B16671	172.38.1.120	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B2-Paziresh	172.18.21.15	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B2805	172.18.21.14	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B2856	172.18.21.69	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B2962	172.18.21.36	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B2973	172.18.21.50	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B3-B30005	172.43.8.22	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B30101	172.18.11.35	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B30482	172.44.1.78	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B30677	172.32.1.182	 Version 2009 for x64-based Systems
+B30747	172.18.11.56	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B30786	172.38.1.128	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B3936	172.49.1.194	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B3937	172.49.1.34	 Version 2009 for x64-based Systems
+B3Ashpazkhane	172.43.8.89	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B3LAPTOP	172.43.8.40	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B4-Taherpour	172.44.1.68	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B4-Technical-2	172.44.1.130	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B620515	172.18.11.15	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B620516	172.18.11.28	 Version 2009 for x64-based Systems
+B620542	172.18.11.31	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B620544	172.31.1.90	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B620575	172.18.14.16	Windows 10 Version 22H2 for x64-based Systems (Professional)
+B70038	172.18.21.65	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B70153	172.44.1.31	 Version 2009 for x64-based Systems
+B70343	172.43.1.51	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+BG-Bahadori-PC	172.18.14.161	Windows 10 Version 21H2 for x64-based Systems (Professional)
+BG-HOGHOOGHI2	172.18.11.46	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+BG-HOLDING-PC	172.18.14.134	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+BG-Hoghooghi	172.18.11.25	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+BG-Tehran-PC2	172.18.45.21	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+BH-Ahmadi-Ms	172.35.1.53	Windows 10 Version 21H1 for x64-based Systems (Enterprise)
+BH-Render	172.31.1.88	Windows 10 Version 22H2 for x64-based Systems (Professional)
+BT5-Anbar2	172.38.9.2	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+Bazargani-Sayeh	172.37.1.30	Windows 10 Version 22H2 for x64-based Systems (Professional)
+Bonyan2	172.18.14.158	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+Conference-PC	172.18.11.16	Windows 10 Version 21H1 for x64-based Systems (Professional)
+Ebrahimi_aftab	172.44.1.61	Windows 10 Version 2004 for x64-based Systems (Enterprise)
+Estakhr	172.18.21.11	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+Etebarat-PC	172.44.5.88	Windows 10 Version 22H2 for x64-based Systems (Professional)
+GhasemiPC	172.37.1.200	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+IT-Acc-PC	172.44.5.13	Windows 10 Version 22H2 for x64-based Systems (Professional)
+KHANI	172.44.5.27	Windows 10 Version 22H2 for x64-based Systems (Professional)
+LapTop-Bonyadi	172.18.14.24	Windows 10 Version 22H2 for x64-based Systems (Professional)
+Ms-Arfaei	172.37.1.64	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+Ms-Mousavi	172.18.21.67	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+MsCheshmi	172.38.1.41	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+NMirshabani	172.18.21.59	Windows 10 Version 22H2 for x64-based Systems (Professional)
+PC-Technical-1	172.44.1.134	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+SAYEH-LAPTOP	172.43.8.35	 Version 2009 for x64-based Systems
+Sayeh-NewPC	172.37.1.53	 Version 2009 for x64-based Systems
+VASTA-PC04	172.31.1.83	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+Vasta-PC01	172.31.1.86	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+Vasta-PC03	172.31.1.85	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+b10273	172.44.5.12	Windows 10 Version 22H2 for x64-based Systems (Professional)
+b10682	172.43.8.46	Windows 10 Version 22H2 for x64-based Systems (Enterprise)
+B10123	172.44.1.23	Windows 7 for x64-based Systems Service Pack 1 (Enterprise)
+B10402	172.54.3.100	Windows 7 for x64-based Systems Service Pack 1 (Enterprise)
+B10761	172.38.1.98	Windows 7 for x64-based Systems Service Pack 1 (Enterprise)
+B12271	172.38.1.42	Windows 7 for x64-based Systems Service Pack 1 (Enterprise)
+B12641	172.44.1.41	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+B15100	172.44.1.16	Windows 7 for 32-bit Systems Service Pack 1 (Ultimate)
+B15104	172.44.1.56	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+B15543	172.44.1.10	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+B16668	172.37.1.24	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+B20232	172.35.1.10	Windows 7 for x64-based Systems Service Pack 1 (Enterprise)
+B2834-PC	172.18.21.53	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+B30483	172.44.1.44	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+B30519	172.36.1.12	Windows 7 for x64-based Systems Service Pack 1 (Ultimate)
+BARAN1-MANAGER	172.41.1.179	Windows 7 for x64-based Systems Service Pack 1 (Enterprise)
+Monitoring01-PC	172.18.18.30	Windows 8.1 for x64-based Systems (Professional)
+Monitoring02-PC	172.18.18.31	Windows 8.1 for x64-based Systems (Professional)
+TASISATB2-PC	172.18.21.18	Windows 7 for 32-bit Systems Service Pack 1 (Ultimate)
+baran1_2	172.41.1.119	Windows 7 for 32-bit Systems Service Pack 1 (Ultimate)
+baran1coffie	172.41.1.65	Windows 7 for x64-based Systems Service Pack 1 (Professional)
+
+
